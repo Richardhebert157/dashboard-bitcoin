@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Bitcoin</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111827;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.card{
+    background:#1f2937;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.valor{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.status{
+    color:#22c55e;
+}
+</style>
+</head>
+
+<body>
+
+<h1>₿ Painel Bitcoin</h1>
+
+<div class="card">
+    <h2>Bitcoin</h2>
+    <div class="valor" id="btc">Carregando...</div>
+</div>
+
+<div class="card">
+    <h2>Ethereum</h2>
+    <div class="valor" id="eth">Carregando...</div>
+</div>
+
+<div class="card">
+    <h2>IA do Mercado</h2>
+    <p class="status">🟢 Mercado em observação</p>
+</div>
+
+<script>
+async function carregar(){
+    const resposta = await fetch(
+    'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd'
+    );
+
+    const dados = await resposta.json();
+
+    document.getElementById('btc').innerHTML =
+        '$ ' + dados.bitcoin.usd;
+
+    document.getElementById('eth').innerHTML =
+        '$ ' + dados.ethereum.usd;
+}
+
+carregar();
+setInterval(carregar,30000);
+</script>
+
+</body>
+</html>
